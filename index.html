@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Лабораторна робота № 1. Умова рівноваги важеля</title>
+<meta name="claude:search" content="Інтерактивна симуляція лабораторної роботи з фізики для 8 класу: вивчення умови рівноваги важеля. Учень підвішує тягарці, підбирає плечі сил, заповнює таблицю, обчислює моменти сил і робить висновок. Світлий зелений дизайн.">
+<style>
+:root{--bg:#f6faf7;--card:#fff;--tx:#1d2a24;--mut:#5b6b63;--g:#00965a;--bd:#cfe3d8;--warn:#c0392b;--ok:#0a7d4a;--beam:#8a6a45;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121815;--card:#1b241f;--tx:#e6efe9;--mut:#9fb2a8;--bd:#2f4238;--beam:#c49a66}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,Arial,sans-serif}
+main{max-width:900px;margin:auto;padding:16px}
+h1{color:var(--g);font-size:1.6rem;margin:.2em 0}h2{color:var(--g);font-size:1.15rem;margin:0 0 .5em}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px 16px;margin:14px 0}
+.mut{color:var(--mut);font-size:.92rem}
+button{background:var(--g);color:#fff;border:0;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer}
+button.sec{background:transparent;color:var(--g);border:1px solid var(--g)}
+button:disabled{opacity:.5;cursor:default}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.tabs button{background:transparent;color:var(--g);border:1px solid var(--g)}.tabs button.on{background:var(--g);color:#fff}
+svg{width:100%;height:auto;display:block;background:linear-gradient(#eaf5ee,#d9ecdf);border-radius:10px}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) svg{background:linear-gradient(#22322a,#1a2620)}}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:10px}
+.ctl label{display:block;font-weight:600}input[type=range]{width:100%;accent-color:var(--g)}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:640px;text-align:center}
+th,td{border:1px solid var(--bd);padding:6px}th{background:rgba(0,150,90,.1)}
+.st{font-weight:700;padding:8px 12px;border-radius:8px;margin-top:8px}.st.ok{background:rgba(10,125,74,.15);color:var(--ok)}.st.no{background:rgba(192,57,43,.12);color:var(--warn)}
+details{margin:6px 0}summary{cursor:pointer;font-weight:600}textarea{width:100%;min-height:110px;font:inherit;padding:8px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx)}
+.sv{color:var(--tx)}
+</style></head><body><main>
+<h1>Лабораторна робота № 1</h1>
+<p class="mut">Розділ 1. Момент сили. Механічна робота та енергія</p>
+<div class="card"><p><b>Тема.</b> Вивчення умови рівноваги важеля.</p>
+<p><b>Мета:</b> перевірити дослідним шляхом, яким має бути співвідношення сил і їхніх плечей, щоб важіль перебував у рівновазі.</p>
+<p><b>Обладнання:</b> важіль; штатив із муфтою та лапкою; набір тягарців масою по 100 г; динамометр; лінійка.</p></div>
+
+<div class="card"><h2>1. Підготовка до експерименту</h2>
+<details><summary>Який механізм називають важелем і де застосовують важелі?</summary><p>Важіль — тверде тіло, яке може обертатися навколо нерухомої осі. Застосовують у терезах, ножицях, лопатах, гойдалках, ломах, шлагбаумах.</p></details>
+<details><summary>Що називають плечем сили?</summary><p>Плече сили — найкоротша відстань від осі обертання до лінії дії сили (у досліді — відстань від осі до точки підвісу).</p></details>
+<details><summary>Що таке момент сили?</summary><p>Момент сили — добуток сили на її плече: <b>M = F·d</b>, одиниця — Н·м.</p></details>
+<p><b>Ціни поділок:</b> лінійка — 0,5 см; динамометр — 0,1 Н (шкала 0–5 Н).</p>
+<p><b>Сила з боку одного тягарця</b> дорівнює його вазі: F = mg = 0,1 кг · 10 Н/кг = <b>1 Н</b>.</p>
+<p class="mut">Важіль уже закріплено на лапці штатива й зрівноважено регулювальними гайками (крок 4 — виконано).</p></div>
+
+<div class="card"><h2>2. Експеримент</h2>
+<p class="mut">Підберіть положення тягарців повзунками так, щоб важіль став горизонтально, і натисніть «Записати дослід». Відстані вимірюйте лінійкою від осі (0 см).</p>
+<div class="tabs" id="tabs"></div>
+<p id="task" class="mut"></p>
+<svg id="sv" viewBox="0 0 700 300" role="img" aria-label="Важіль із тягарцями"></svg>
+<div class="ctl" id="ctl"></div>
+<div id="status" class="st no"></div>
+<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button id="rec">Записати дослід</button><button class="sec" id="rst">Скинути положення</button></div>
+</div>
+
+<div class="card"><h2>Таблиця результатів</h2><div class="tw"><table>
+<thead><tr><th rowspan="2">Номер досліду</th><th colspan="3">Проти ходу годинникової стрілки</th><th colspan="3">За ходом годинникової стрілки</th><th rowspan="2">F₁/F₂</th><th rowspan="2">d₂/d₁</th></tr>
+<tr><th>F₁, Н</th><th>d₁, м</th><th>M₁, Н·м</th><th>F₂, Н</th><th>d₂, м</th><th>M₂, Н·м</th></tr></thead>
+<tbody id="tb"><tr><td colspan="9" class="mut">Поки порожньо</td></tr></tbody></table></div>
+<p id="s3" class="mut"></p></div>
+
+<div class="card"><h2>3. Аналіз експерименту та висновок</h2>
+<p id="an" class="mut">Виконайте досліди 1–3, щоб побачити порівняння.</p>
+<textarea id="concl" placeholder="Висновок: 1) чи підтвердили досліди умову рівноваги важеля; 2) які чинники вплинули на точність вимірювань..."></textarea>
+<p><button id="chk">Перевірити висновок</button></p><div id="cr"></div></div>
+</main>
+<script>
+const $=id=>document.getElementById(id),NS="http://www.w3.org/2000/svg",PX=12,PX0=350,PY=150,G=1;
+const exps={1:{t:"Дослід 1: з одного боку підвісьте 1 тягарець, з іншого — 2.",n1:1,n2:2},2:{t:"Дослід 2: з одного боку підвісьте 2 тягарці, з іншого — 3.",n1:2,n2:3},3:{t:"Дослід 3: праворуч на відстані 12 см підвішено 3 тягарці. Динамометром прикладіть силу в точці, що на 8 см правіше від точки підвісу тягарців (20 см від осі), щоб утримати важіль у рівновазі.",n1:0,n2:3}};
+let mode=1,v={d1:10,d2:10,F:0},rows={},ang=0,tgt=0,s3=null;
+function el(n,a,p){const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);(p||$("sv")).appendChild(e);return e}
+function weights(g,x,n,top){for(let i=0;i<n;i++){const y=top+i*30;el("line",{x1:x,y1:y-(i?4:0),x2:x,y2:y+3,stroke:"#555"},g);el("rect",{x:x-11,y:y+3,width:22,height:23,rx:3,fill:"#8d98a1",stroke:"#4a5359"},g);el("text",{x:x,y:y+19,"text-anchor":"middle","font-size":10,fill:"#fff"},g).textContent="100 г"}}
+function M(){const e=exps[mode];let F1,d1,F2=e.n2*G,d2=v.d2;if(mode==3){F1=v.F;d1=20;d2=12}else{F1=e.n1*G;d1=v.d1}return{F1,d1,F2,d2,M1:F1*d1/100,M2:F2*d2/100}}
+function bal(m){return m.M2>0&&Math.abs(m.M1-m.M2)<=0.02*Math.max(m.M1,m.M2)}
+function draw(){const sv=$("sv");sv.innerHTML="";const m=M(),e=exps[mode];
+el("rect",{x:0,y:262,width:700,height:38,fill:"#c9a56b",opacity:.5});
+el("rect",{x:PX0-5,y:PY-110,width:10,height:110+112,fill:"#555"});el("rect",{x:PX0-70,y:262,width:140,height:10,rx:3,fill:"#333"});
+el("rect",{x:PX0-5,y:PY-112,width:80,height:8,fill:"#555"});
+const g=el("g",{id:"bm",transform:`rotate(${ang} ${PX0} ${PY})`});
+el("rect",{x:PX0-300,y:PY-5,width:600,height:10,rx:2,fill:"var(--beam)"},g);
+for(let c=-25;c<=25;c++){const x=PX0+c*PX,h=c%5==0?8:4;el("line",{x1:x,y1:PY+5,x2:x,y2:PY+5+h,stroke:"#fff","stroke-width":.8},g);if(c%5==0&&c)el("text",{x:x,y:PY-9,"text-anchor":"middle","font-size":9,fill:"var(--tx)"},g).textContent=Math.abs(c)}
+if(mode==3){weights(g,PX0+12*PX,3,PY+5);
+ const x=PX0+20*PX;el("line",{x1:x,y1:PY,x2:x,y2:PY-60,stroke:"#d33","stroke-width":2},g);
+ el("rect",{x:x-12,y:PY-135,width:24,height:80,rx:5,fill:"#f2d98a",stroke:"#8a7430"},g);
+ const sh=Math.min(v.F,5)/5*60;el("rect",{x:x-4,y:PY-130,width:8,height:sh,fill:"#d33"},g);
+ el("text",{x:x,y:PY-140,"text-anchor":"middle","font-size":12,fill:"var(--tx)"},g).textContent=v.F.toFixed(1)+" Н"}
+else{weights(g,PX0-v.d1*PX,e.n1,PY+5);weights(g,PX0+v.d2*PX,e.n2,PY+5)}
+el("polygon",{points:`${PX0},${PY} ${PX0-14},${PY+40} ${PX0+14},${PY+40}`,fill:"#444",opacity:.0});
+el("circle",{cx:PX0,cy:PY,r:7,fill:"#222"});
+const b=bal(m);
+}
+function ctl(){const e=exps[mode],c=$("ctl");let h="";
+if(mode==3)h=`<div><label>Сила динамометра F₁: <span id="o1">${v.F.toFixed(1)}</span> Н</label><input type="range" id="rF" min="0" max="5" step="0.1" value="${v.F}"></div><div class="mut">Тягарці: F₂ = 3 Н, d₂ = 12 см (зафіксовано). Точка прикладання F₁: 20 см.</div>`;
+else h=`<div><label>Плече d₁ (ліворуч, ${e.n1} тягар.): <span id="o1">${v.d1}</span> см</label><input type="range" id="r1" min="2" max="24" step="0.5" value="${v.d1}"></div><div><label>Плече d₂ (праворуч, ${e.n2} тягар.): <span id="o2">${v.d2}</span> см</label><input type="range" id="r2" min="2" max="24" step="0.5" value="${v.d2}"></div>`;
+c.innerHTML=h;
+const f=(id,k,o,fx)=>{const r=$(id);if(r)r.oninput=()=>{v[k]=+r.value;$(o).textContent=fx(v[k]);upd()}};
+f("r1","d1","o1",x=>x);f("r2","d2","o2",x=>x);f("rF","F","o1",x=>x.toFixed(1))}
+function upd(){draw();const m=M(),b=bal(m);const diff=m.M2-m.M1;tgt=b?0:Math.sign(diff)*Math.max(2,Math.min(12,Math.abs(diff)*60));
+if(mode==3&&v.F==0&&m.M2>0&&!b)tgt=12;
+const s=$("status");s.className="st "+(b?"ok":"no");
+s.textContent=b?"Важіль у рівновазі ✔":(diff>0?"Важіль перетягує за ходом годинникової стрілки (праворуч)":"Важіль перетягує проти ходу годинникової стрілки (ліворуч)");
+$("rec").disabled=!b}
+function anim(){ang+=(tgt-ang)*.12;if(Math.abs(tgt-ang)<.02)ang=tgt;const g=$("bm");if(g)g.setAttribute("transform",`rotate(${ang} ${PX0} ${PY})`);requestAnimationFrame(anim)}
+function setMode(n){mode=n;v={d1:10,d2:10,F:0};$("task").textContent=exps[n].t;
+document.querySelectorAll("#tabs button").forEach((b,i)=>b.classList.toggle("on",i+1==n));ctl();upd()}
+const f1=x=>(+x.toFixed(3)).toString().replace(".",",");
+function render(){const tb=$("tb");const k=Object.keys(rows).filter(i=>i<3);
+tb.innerHTML=k.length?k.map(i=>{const r=rows[i];return`<tr><td>${i}</td><td>${f1(r.F1)}</td><td>${f1(r.d1/100)}</td><td>${f1(r.M1)}</td><td>${f1(r.F2)}</td><td>${f1(r.d2/100)}</td><td>${f1(r.M2)}</td><td>${f1(r.F1/r.F2)}</td><td>${f1(r.d2/r.d1)}</td></tr>`}).join(""):'<tr><td colspan="9" class="mut">Поки порожньо</td></tr>';
+$("s3").innerHTML=s3?`<b>Дослід 3:</b> F₁ = ${f1(s3.F1)} Н, d₁ = 0,20 м, M₁ = ${f1(s3.M1)} Н·м; F₂ = 3 Н, d₂ = 0,12 м, M₂ = ${f1(s3.M2)} Н·м. Для рівноваги F₁·d₁ = F₂·d₂.`:"";
+const a=[];for(const i of [1,2]){const r=rows[i];if(r)a.push(`Дослід ${i}: F₁/F₂ = ${f1(r.F1/r.F2)}, d₂/d₁ = ${f1(r.d2/r.d1)}; M₁ = ${f1(r.M1)} Н·м, M₂ = ${f1(r.M2)} Н·м.`)}
+if(s3)a.push(`Дослід 3: M₁ = ${f1(s3.M1)} Н·м, M₂ = ${f1(s3.M2)} Н·м.`);
+if(a.length)$("an").innerHTML=a.join("<br>")+"<br>Відношення сил обернено пропорційне відношенню плечей, а моменти сил, що обертають важіль у протилежних напрямках, майже однакові."}
+$("rec").onclick=()=>{const m=M();if(!bal(m))return;if(mode==3)s3=m;else rows[mode]=m;render();
+if(mode<3)setMode(mode+1)}
+$("rst").onclick=()=>{v={d1:10,d2:10,F:0};ctl();upd()};
+$("chk").onclick=()=>{const t=$("concl").value.toLowerCase(),r=$("cr");
+const a=/рівнов|підтверд/.test(t),b=/момент|f.?₁|відношен|обернено|плеч/.test(t),c=/похибк|точніст|вимірюв|лінійк|динамометр|тертя|округл/.test(t);
+const done=rows[1]&&rows[2]&&s3;
+r.innerHTML=`<p class="st ${done?"ok":"no"}">${done?"✔":"✖"} Виконано досліди 1–3</p><p class="st ${a?"ok":"no"}">${a?"✔":"✖"} Зазначено, чи підтверджено умову рівноваги</p><p class="st ${b?"ok":"no"}">${b?"✔":"✖"} Згадано моменти сил / відношення сил і плечей (F₁/F₂ = d₂/d₁, M₁ = M₂)</p><p class="st ${c?"ok":"no"}">${c?"✔":"✖"} Проаналізовано чинники точності (похибка лінійки та динамометра, неточне зрівноважування, тертя в осі)</p>`};
+[1,2,3].forEach(i=>{const b=document.createElement("button");b.textContent="Дослід "+i;b.onclick=()=>setMode(i);$("tabs").appendChild(b)});
+setMode(1);anim();
+</script></body></html>
